@@ -23,6 +23,15 @@ body {
     color: var(--dark-green);
     line-height: 1.6;
     overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+}
+
+/* Container max-width for large screens */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
 }
 
 /* Scroll Animation Styles */
@@ -842,6 +851,23 @@ body {
     
     .about-content {
         grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 0 1rem;
+    }
+    
+    .about-right {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+    }
+    
+    .profile-image-container {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
     }
     
     .resume-container {
@@ -892,13 +918,274 @@ body {
         height: 400px;
     }
     
+    /* Profile image responsive */
+    .profile-image-link-clear {
+        width: 220px;
+        height: 220px;
+        margin: 0 auto 1.5rem;
+    }
+    
     .profile-image-clear {
-        width: 200px;
-        height: 200px;
+        width: 100%;
+        height: 100%;
+    }
+    
+    .date-badge {
+        top: 10px;
+        right: 10px;
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    /* Contact info responsive */
+    .about-right {
+        padding-left: 0;
+        padding-right: 0;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        overflow: visible;
+    }
+    
+    .profile-image-container {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin-bottom: 1.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .contact-block {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 1.5rem 1.25rem !important;
+        margin-top: 1.5rem !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+        display: block !important;
+    }
+    
+    .contact-block h3 {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .contact-info {
+        gap: 0.75rem;
+        width: 100%;
+    }
+    
+    .contact-item {
+        font-size: 0.9rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: flex-start;
+        width: 100%;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    
+    .contact-icon {
+        font-size: 1rem;
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+    }
+    
+    .contact-item span:last-child {
+        word-break: break-word;
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: break-word;
+        line-height: 1.4;
     }
 
     footer {
         align-items: center;
         background-color:#F5F5DC ;
+    }
+}
+
+/* Extra small devices (phones, 480px and down) */
+@media (max-width: 480px) {
+    .hero-section,
+    .about-section,
+    .resume-section {
+        padding: 1.5rem 1rem;
+    }
+    
+    /* Profile image smaller on very small screens */
+    .profile-image-link-clear {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .date-badge {
+        top: 5px;
+        right: -20px;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.75rem;
+    }
+    
+    /* Contact info optimization */
+    .contact-block {
+        padding: 1.25rem 1rem;
+        margin-top: 1.5rem;
+    }
+    
+    .contact-block h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.875rem;
+    }
+    
+    .contact-info {
+        gap: 0.625rem;
+    }
+    
+    .contact-item {
+        font-size: 0.85rem;
+        line-height: 1.5;
+        gap: 0.4rem;
+    }
+    
+    .contact-icon {
+        font-size: 0.95rem;
+    }
+    
+    .contact-item span:last-child {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+    
+    /* About section adjustments */
+    .about-content {
+        gap: 2rem;
+        padding: 0;
+    }
+    
+    .about-right {
+        padding-left: 0;
+        padding-right: 0;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        overflow: visible;
+    }
+    
+    .profile-image-container {
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+        max-width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        margin-bottom: 1.5rem;
+    }
+    
+    .contact-block {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 1.25rem 1rem;
+    }
+}
+
+/* Additional responsive optimizations for all screen sizes */
+
+/* Ensure no horizontal overflow */
+* {
+    box-sizing: border-box;
+}
+
+img, video, iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Large screens optimization (1400px+) */
+@media (min-width: 1400px) {
+    .hero-section,
+    .about-section,
+    .resume-section {
+        padding: 2rem 5rem;
+    }
+    
+    .hero-content {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .about-content {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .resume-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+}
+
+/* Medium-large screens (1200px - 1400px) */
+@media (max-width: 1400px) and (min-width: 1201px) {
+    .hero-section,
+    .about-section,
+    .resume-section {
+        padding: 2rem 4rem;
+    }
+}
+
+/* Tablets landscape (768px - 968px) */
+@media (max-width: 968px) and (min-width: 769px) {
+    .hero-section,
+    .about-section,
+    .resume-section {
+        padding: 2rem 2.5rem;
+    }
+    
+    .hero-title {
+        font-size: 4.5rem;
+    }
+    
+    .profile-image-link-clear {
+        width: 240px;
+        height: 240px;
+    }
+}
+
+/* Very small phones (below 360px) */
+@media (max-width: 360px) {
+    .hero-section,
+    .about-section,
+    .resume-section {
+        padding: 1rem 0.75rem;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .greeting {
+        font-size: 2rem;
+    }
+    
+    .profile-image-link-clear {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .contact-block {
+        padding: 1rem 0.75rem;
+    }
+    
+    .contact-item {
+        font-size: 0.8rem;
     }
 }
